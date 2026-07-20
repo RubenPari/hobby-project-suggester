@@ -1,0 +1,10 @@
+# Python
+backend/.venv/
+__pycache__/
+
+# Env / segreti
+.env
+
+# Node / build
+node_modules/
+frontend/dist/

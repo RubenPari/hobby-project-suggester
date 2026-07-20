@@ -8,7 +8,7 @@ from suggester import SuggestionError, build_profile, generate_suggestions
 
 load_dotenv()
 
-app = Flask(__name__, static_folder="../frontend/dist", static_url_path="/")
+app = Flask(__name__)
 
 
 @app.get("/api/health")
@@ -45,17 +45,12 @@ def suggestions():
 def spa(path):
     if path.startswith("api/"):
         return jsonify({"error": "not found"}), 404
-    dist = app.static_folder
+    dist = os.path.join(os.path.dirname(__file__), "..", "frontend", "dist")
     if os.path.exists(os.path.join(dist, "index.html")):
         if path and os.path.exists(os.path.join(dist, path)):
             return send_from_directory(dist, path)
         return send_from_directory(dist, "index.html")
     return jsonify({"error": "frontend non buildato, usa il dev server Vite"}), 404
-
-
-# La route automatica "static" (registrata per via di static_url_path="/") ombreggerebbe
-# il catch-all con un 404 HTML sui path non-file: le faccio delegare tutto alla view SPA.
-app.view_functions["static"] = lambda filename: spa(filename)
 
 
 if __name__ == "__main__":

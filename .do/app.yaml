@@ -1,0 +1,23 @@
+name: hobby-project-suggester
+region: fra
+services:
+  - name: web
+    source_dir: /
+    dockerfile_path: Dockerfile
+    github:
+      repo: RubenPari/hobby-project-suggester
+      branch: main
+      deploy_on_push: true
+    http_port: 8080
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /api/health
+    envs:
+      # Secret values are injected at deploy time via doctl, never committed.
+      - key: OPENAI_API_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: GITHUB_TOKEN
+        scope: RUN_TIME
+        type: SECRET

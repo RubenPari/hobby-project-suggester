@@ -1,0 +1,10 @@
+.git
+.do
+backend/.venv
+backend/.env
+backend/__pycache__
+frontend/node_modules
+frontend/dist
+Makefile
+run.sh
+README.md
